@@ -1,31 +1,28 @@
 import Link from 'next/link';
 import { Text } from '@/shared/ui/Text';
 
-const gradientText = 'bg-[image:var(--primary)] bg-clip-text !text-transparent';
-
 const NotFound = () => (
-  <div className="min-h-screen px-4 flex flex-col items-center justify-center gap-4 bg-[var(--background)]">
-    <Text variant="not_found" className="flex items-center gap-2">
-      <span className={gradientText}>4</span>
+  <div className="flex min-h-screen flex-col items-center justify-center gap-4 px-4">
+    <Text variant="not_found" className="flex items-center gap-2 font-extrabold text-white">
+      <span>4</span>
 
-      <span className={`inline-block leading-none select-none animate-spin [animation-duration:6s] ${gradientText}`}>
+      <span className="inline-block animate-spin leading-none select-none [animation-duration:6s]">
         {'\u2298'}
       </span>
 
-      <span className={gradientText}>4</span>
+      <span>4</span>
     </Text>
 
-    <Text variant="body" className={gradientText}>
+    <Text variant="body" className="font-medium">
       Not found
     </Text>
 
     <Link
       href="/"
-      className="mt-2 inline-flex items-center justify-center gap-1.5 px-4 py-2 text-sm font-medium rounded-lg bg-blue-600 text-white transition cursor-pointer hover:bg-blue-700 hover:scale-105 active:scale-95"
+      className="mt-2 inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-white/45 bg-white/22 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(6,78,59,0.22),inset_0_1px_0_rgba(255,255,255,0.55)] backdrop-blur-xl transition hover:scale-105 hover:bg-white/32 active:scale-95"
     >
       Home ⇨
     </Link>
-
   </div>
 );
 

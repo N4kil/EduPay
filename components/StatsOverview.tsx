@@ -10,9 +10,9 @@ const StatItems = [
 
 const StatsOverview = () => {
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col gap-6">
         {/*заглушка */}
-      <Text variant="h1" as="h1" className="mb-6">Welcome {}</Text> 
+      <Text variant="h1" as="h1">Welcome {}</Text> 
 
       <div className="flex flex-row gap-8">
         {StatItems.map((item) => (
@@ -20,6 +20,7 @@ const StatsOverview = () => {
             key={item.title}
             title={item.title}
             value={item.value}
+            className="glass-kpi"
           />
         ))}
       </div>

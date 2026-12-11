@@ -38,4 +38,4 @@ export default dynamic(() => Promise.resolve(Calendar), { ssr: false });
 //     week: 'Неделя',
 //     day: 'День'
 //   },
-// });
+// }); 

@@ -4,6 +4,7 @@ import "../globals.css";
 import Header from '../../components/Header'
 import Sidebar from "../../components/Sidebar";
 import AppShell from "@/components/AppShell";
+import { Providers } from "@/components/Providers";
 
 // const geistSans = Geist({
 //   variable: "--font-geist-sans",
@@ -26,9 +27,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       // className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-screen flex flex-col">
-        <AppShell>{children}</AppShell>
-      </body>
+      <Providers>
+        <body className="container">
+          <AppShell>{children}</AppShell>
+        </body>
+      </Providers>
     </html>
   );
 }

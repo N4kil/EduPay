@@ -8,11 +8,11 @@ export default function AppShell({ children }: { children: ReactNode }) {
   const [isExpand, setIsExpand] = useState(false);
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex h-[calc(100dvh-64px)] flex-col gap-5">
       <Header onToggleSidebar={() => setIsExpand((prev) => !prev)} />
-      <div className="flex flex-1">
+      <div className="flex min-h-0 min-w-0 flex-1 items-stretch gap-5">
         <Sidebar isExpand={isExpand} />
-        <main className="flex-1">{children}</main>
+        <main className="min-h-0 min-w-0 flex-1 overflow-y-auto">{children}</main>
       </div>
     </div>
   );
