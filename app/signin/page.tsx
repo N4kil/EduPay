@@ -1,46 +1,44 @@
-'use client';
-
-import { useState, useRef } from 'react';
-import { Turnstile, type TurnstileInstance } from '@marsidev/react-turnstile';
-import { Button } from '@/shared/ui/Button';
+import Link from 'next/link';
+import { redirect } from 'next/navigation';
+import { AuthCard } from '@/components/AuthCard';
 import { Input } from '@/shared/ui/Input';
-import { Text } from '@/shared/ui/Text';
 import { PasswordInput } from '@/components/PasswordInput';
 
+const inputStyle =
+  'rounded-none! border-0! border-b! border-gray-300! bg-transparent! pl-0! pr-8! focus:border-brand!';
+
 export default function SignInPage() {
-  const [err, setErr] = useState('');
-  const turnstileRef = useRef<TurnstileInstance>(null);
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setErr('');
-
-    const res = await fetch('/api/login', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(Object.fromEntries(new FormData(e.currentTarget))),
-    });
-
-    if (!res.ok) {
-      const data = await res.json();
-      setErr(data.error || 'Error sign in');
-      turnstileRef.current?.reset();
-    }
-  };
+  async function handleSignIn(formData: FormData) {
+    'use server';
+    // логика входа
+    redirect('/');
+  }
 
   return (
-    <div className="flex min-h-screen items-center justify-center p-4">
-      <form onSubmit={handleSubmit} className="flex w-full max-w-sm flex-col gap-4 `">
-        <Text variant="h1" className="text-center">Sign In</Text>
-        <Input label="login or email" name="login" required autoComplete="username" />
-        <PasswordInput label="password" name="password" required autoComplete="current-password" />
-        {err && <span className="text-xs text-red-500">{err}</span>}
-        <Turnstile 
-          ref={turnstileRef} 
-          siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!} 
-        />
-        <Button type="submit">Sign In</Button>
-      </form>
-    </div>
+    <AuthCard
+      title="Sign In"
+      submitLabel="Sign In"
+      action={handleSignIn}
+      banner={{
+        title: 'Welcome',
+        description: "Don't have an account? Create your account, it takes less than a minute.",
+        linkText: 'Register Now',
+        linkHref: '/signup',
+        mobileText: "Don't have an account? Sign up",
+      }}
+    >
+      <Input placeholder="Login or Email" name="login" required autoComplete="username" className={inputStyle} />
+      <PasswordInput placeholder="Password" name="password" required autoComplete="current-password" className={inputStyle} />
+
+      <div className="flex items-center justify-between text-xs">
+        <label className="flex cursor-pointer items-center gap-2 text-neutral-700">
+          <input type="checkbox" name="remember" className="rounded accent-brand" />
+          Remember me
+        </label>
+        <Link href="/restore" className="text-brand-dark hover:underline">
+          Forgot password?
+        </Link>
+      </div>
+    </AuthCard>
   );
 }
